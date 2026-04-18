@@ -1,0 +1,33 @@
+{% extends 'base_user_admin.html' %}
+{% block title %}
+user login page
+{% endblock %}
+
+{% block loginheader %}
+User
+{% endblock %}
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul class=flashes>
+    {% for message in messages %}
+      <li>{{ message }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+{% block register_link %}
+<div class="register-link">
+    <p>Dont have an account?<a href="{{ url_for('register_page') }}"> Register</a></p>
+</div>
+{% endblock %}
+
+{% block switch_link %}
+<div class="admin-page">
+    <p>Click here for<a href="{{ url_for('admin_login_page') }}"> Admin Login</a></p>
+</div>
+{% endblock %}
+
+
+

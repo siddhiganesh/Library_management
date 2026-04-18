@@ -1,0 +1,188 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}
+{{ current_user.username }} MyBooks page
+{% endblock %}
+
+
+{% block nav_url %}
+"/books">{{ current_user.username }}
+{% endblock %}
+
+
+{% block first %}
+"/mybooks">My Books
+{% endblock %}
+
+{% block second %}
+"/books">books
+{% endblock %}
+
+{% block third %}
+"/user_stats">Stats
+{% endblock %}
+
+{% block option1 %}
+checked
+{% endblock %}
+
+
+{% block content %}
+
+<!-- searchbar -->
+<div class="container-fluid searchbar1 ">
+    <div class="row justify-content-center mt-2">
+        <div class="searchbar2">
+            <form action="{{ url_for('mybooks_page') }}" class="d-flex" role="search" method="post">
+                <input class="form-control me-2 bg-info-subtle" name="search" type="search" placeholder="Search"
+                    aria-label="Search">
+                <button class="btn btn-success px-3" type="submit">filter</button>
+                <a href="{{ url_for('mybooks_page') }}" class="btn btn-secondary px-3 ms-2" type="submit">clear</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="container-fluid">
+    <div class="row d-flex align-items-center">
+        <div class="col-2 ">
+            <p class="text-center d-flex justify-content-center first">Current books</p>
+        </div>
+        <div class="box col-6 container" style="border-color: chocolate;">
+            {% for elem in granted_books_list %}
+            <div class="row inner container ">
+                <div class="col-10 d-flex">
+                    <div class="col-4">Title : {{ elem[0] }}</div>
+                    <div class="col-4">Author : {{ elem[1] }} </div>
+                    <div class="col-3">Issue date {{ elem[3] }} </div>
+                </div>
+                <div class="col-2 d-flex gap-2 justify-content-end align-items-center">
+                    <a href="./return_book/{{ elem[0] }}/{{ elem[2] }}" type="button"
+                        class="btn btn-warning d-flex align-items-center " style="height: 47px;">return</a>
+                    <a href="./completed_book/{{ elem[0] }}/{{ elem[2] }}" type="button"
+                        class="btn btn-success d-flex align-items-center " style="height: 47px;">completed</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="row d-flex align-items-center">
+        <div class="col-2 ">
+            <p class="text-center d-flex justify-content-center second">Completed books</p>
+        </div>
+        <div class="box col-6 container" style="border-color: rgb(13, 160, 40);">
+            {% for elem in completed_books_list %}
+            <div class="row inner container">
+                <div class="col-10 d-flex">
+                    <div class="col-4">Title : {{ elem[0] }}</div>
+                    <div class="col-4">Author : {{ elem[1] }} </div>
+                    <div class="col-2">Issue date {{ elem[3] }} </div>
+                    <div class="col-2">Return date {{ elem[4] }} </div>
+                </div>
+
+                <div class="col-2 d-flex justify-content-end align-items-center">
+                    <button type="button" class="btn btn-success d-flex align-items-center" data-bs-toggle="modal"
+                        data-bs-target="#{{ elem[5] }}" style="height: 47px;">
+                        view book
+                    </button>
+                    <div class="modal fade" id="{{ elem[5] }}" tabindex="-1" aria-labelledby="{{ elem[5] }}Label"
+                        aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="{{ elem[5] }}Label"><b>{{ elem[0] }}</b></h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body align-items-baseline">
+                                    <b>Book Author :</b> {{ elem[1] }}</br>
+                                </div>
+                                <div class="modal-body align-items-baseline">
+                                    <b>Issue date :</b> {{ elem[3] }}</br>
+                                </div>
+                                <div class="modal-body align-items-baseline">
+                                    <b>Return date :</b> {{ elem[4] }}</br>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <style>
+        .col-2 .first {
+            font-size: 40px;
+            font-family: sans-serif;
+            font-weight: 700;
+            color: rgb(203, 105, 36);
+        }
+
+        .col-2 .second {
+            font-size: 40px;
+            font-family: sans-serif;
+            font-weight: 700;
+            color: rgb(21, 177, 37);
+        }
+
+        .box {
+            margin-top: 15px;
+            height: 310px;
+            border: 5px solid;
+            width: 1280px;
+            overflow: auto;
+        }
+
+        .inner {
+            padding: 10px;
+            width: 1200px;
+            border: 8px black;
+            border-style: ridge;
+            margin: 20px;
+        }
+
+        .inner .col-10 {
+            padding: 5px;
+            font-size: 25px;
+            font-family: sans-serif;
+            font-weight: 600;
+        }
+
+        .inner button {
+            font-size: 20px;
+        }
+
+        .searchbar2 {
+            margin-top: 10px;
+            margin-bottom: 0px;
+            max-width: 500px;
+            height: 50px;
+        }
+
+        .searchbar2 a {
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .searchbar2 button {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .searchbar2 input {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 800;
+            color: rgb(0, 0, 0);
+        }
+    </style>
+    {% endblock %}

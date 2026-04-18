@@ -1,0 +1,194 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}
+admin requests page
+{% endblock %}
+
+{% block nav_url %}
+"/admin_dashboard">Admin
+{% endblock %}
+
+{% block first %}
+"/admin_dashboard">Sections
+{% endblock %}
+
+{% block second %}
+"/admin_requests">Requests
+{% endblock %}
+
+{% block third %}
+"/admin_stats">Stats
+{% endblock %}
+
+{% block option2 %}
+checked
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container-fluid searchbar1 ">
+    <div class="row justify-content-center mt-2">
+        <div class="searchbar2">
+            <form action="{{ url_for('admin_requests') }}" class="d-flex" role="search" method="post">
+                <input class="form-control me-2 bg-info-subtle" name="search" type="search" placeholder="Search"
+                    aria-label="Search">
+                <button class="btn btn-success px-3" type="submit">filter</button>
+                <a href="{{ url_for('admin_requests') }}" class="btn btn-secondary px-3 ms-2" type="submit">clear</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="container-fluid">
+    <div class="row header">
+        <div class="col-6 text-center">Requests</div>
+        <div class="col-6 text-center">Users</div>
+    </div>
+    <div class="row ">
+        <div class="box col-6">
+            {% for request in list_of_requests %}
+            <div class="row inner mt-2">
+                <div class="col-10 d-flex req">
+                    <div class="col-6">{{ request[0] }}</div>
+                    <div class="col-3 d-flex justify-content-center align-items-center">{{ request[2] }} </div>
+                </div>
+                <div class="col-2 d-flex justify-content-end align-items-center gap-2">
+                    <button type="button" class="btn btn-info d-flex align-items-center " data-bs-toggle="modal" data-bs-target="#{{ request[5] }}{{ request[1] }}" style="height: 47px;">User
+                        details</button>
+                    <div class="modal fade" id="{{ request[5] }}{{ request[1] }}" tabindex="-1" aria-labelledby="{{ request[5] }}{{ request[1] }}Label"
+                        aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-scrollable">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="{{ request[5] }}{{ request[1] }}Label"><b>User ID:</b> {{ request[1] }} </h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <b>Username:</b> {{ request[2] }} <br>
+                                    <b>Books currently reading: </b><br>
+                                    <div
+                                        style="font-size: 18px;font-family: sans-serif;color: chocolate; font-weight: 900;">
+                                        {% for i in request[3] %}
+                                        {{ i.b_title }} <br>
+                                        {% endfor %}
+
+                                    </div>
+                                    <b>Completed books: </b><br>
+                                    <div
+                                        style="font-size: 18px;font-family: sans-serif;color:rgb(101, 146, 12); font-weight: 900;">
+                                        {% for i in request[4] %}
+                                        {{ i.b_title }} <br>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="./admin_reject/{{ request[0] }}/{{ request[1] }}" type="button"
+                        class="btn btn-danger " style="height: 47px;">Reject</a>
+                    <a href="./admin_grant/{{ request[0] }}/{{ request[1] }}" type="button"
+                        class="btn btn-success align-items-center " style="height: 47px;">Grant</a>
+
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="box col-6">
+            {% for user in granted_list %}
+            <div class="row inner mt-2">
+                <div class="col-10 d-flex req">
+                    <div class="col-6">{{ user.b_title }}</div>
+                    <div class="col-3 d-flex justify-content-center align-items-center">{{ user.u_username }} </div>
+                </div>
+                <div class="col-2 d-flex justify-content-end align-items-center gap-2">
+                    <button type="button" class="btn btn-info d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#{{ user.g_id }}" style="height: 47px;">User
+                        details</button>
+                    <div class="modal fade" id="{{ user.g_id }}" tabindex="-1" aria-labelledby="{{ user.g_id }}Label" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-scrollable">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="{{ user.g_id }}Label"><b>Book title:</b> {{ user.b_title }}
+                                    </h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <b>Username:</b> {{ user.u_username }} <br>
+                                </div>
+                                <div class="modal-body">
+                                    <b>Issue date:</b> {{ user.issue_date }} <br>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="./admin_revoke/{{ user.b_title }}/{{ user.u_username }}" type="button"
+                        class="btn btn-danger " style="height: 47px;">Revoke</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .header {
+        font-size: 40px;
+        font-family: sans-serif;
+        font-weight: 600;
+    }
+
+    .box {
+        border: 5px solid black;
+        overflow: auto;
+        height: 550px;
+    }
+
+    .inner {
+        border: 5px black ridge;
+    }
+
+    .inner .req {
+        font-size: 30px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 300;
+        color: rgb(0, 0, 0);
+    }
+
+    .searchbar2 {
+        margin-top: 10px;
+        margin-bottom: 0px;
+        max-width: 500px;
+        height: 50px;
+    }
+
+    .searchbar2 a {
+        color: white;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .searchbar2 button {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .searchbar2 input {
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 800;
+        color: rgb(0, 0, 0);
+    }
+</style>
+{% endblock %}

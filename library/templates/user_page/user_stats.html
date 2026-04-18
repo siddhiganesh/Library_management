@@ -1,0 +1,78 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}
+{{ current_user.username }}'s stats page
+{% endblock %}
+
+
+{% block nav_url %}
+"/books">{{ current_user.username }}
+{% endblock %}
+
+
+{% block first %}
+"/mybooks">My Books
+{% endblock %}
+
+{% block second %}
+"/books">books
+{% endblock %}
+
+{% block third %}
+"/user_stats">Stats
+{% endblock %}
+
+{% block option3 %}
+checked
+{% endblock %}
+
+
+{% block content %}
+
+
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<div class="container d-flex charts">
+    <div id="columnchart_values1" style="width: 1200px; height: 600px;"></div>
+</div>
+
+
+
+
+
+
+<script type="text/javascript">
+    google.charts.load("current", { packages: ['corechart'] });
+    google.charts.setOnLoadCallback(drawChart);
+    function drawChart() {
+        const x = {{ books_list1 | tojson }};
+    var data = google.visualization.arrayToDataTable(x);
+
+    var view = new google.visualization.DataView(data);
+    view.setColumns([0, 1,
+        {
+            calc: "stringify",
+            sourceColumn: 1,
+            type: "string",
+            role: "annotation"
+        }]);
+
+    var options = {
+        title: "Books reading currently (days remaining before return (max limit 5 days) )",
+        width: 1200,
+        height: 600,
+        bar: { groupWidth: "95%" },
+        
+    };
+    var chart = new google.visualization.ColumnChart(document.getElementById("columnchart_values1"));
+    chart.draw(view, options);
+  }
+</script>
+<style>
+    .charts{
+        margin-top: 100px;
+    }
+</style>
+
+{% endblock %}

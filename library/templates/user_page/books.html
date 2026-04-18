@@ -1,0 +1,125 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}
+{{ current_user.username }} Books page
+{% endblock %}
+
+
+{% block nav_url %}
+"/books">{{ current_user.username }}
+{% endblock %}
+
+
+{% block first %}
+"/mybooks">My Books
+{% endblock %}
+
+{% block second %}
+"/books">books
+{% endblock %}
+
+{% block third %}
+"/user_stats">Stats
+{% endblock %}
+
+{% block option2 %}
+checked
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container-fluid searchbar1 ">
+    <div class="row justify-content-center mt-2">
+      <div class="searchbar2">
+        <form action="{{ url_for('books_page') }}" class="d-flex" role="search" method="post">
+            <input class="form-control me-2 bg-info-subtle" name="search" type="search" placeholder="Search"
+                aria-label="Search">
+            <button class="btn btn-success px-3" type="submit">filter</button>
+            <a href="{{ url_for('books_page') }}" class="btn btn-secondary px-3 ms-2" type="submit">clear</a>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <div class="row heading">
+    <div class="col-2 text-center">Book Title</div>
+    <div class="col-2" style="margin-left: 240px;">Book author</div>
+    <div class="col-2" style="margin-left: 30px;">Book category</div>
+</div>
+<div class="outer container">
+    
+        {% for elem in books_avl %}
+        <div class="row inner container">
+            <div class="col-10 d-flex">
+                <div class="col-6">{{ elem.title }}</div>
+                <div class="col-4">{{ elem.author }} </div>
+                <div class="col-2">{{ elem.section_books.name }}</div>
+            </div>
+            <div class="col-2 d-flex justify-content-end align-items-center">
+                <a href="./request_book/{{ elem.b_id }}" type="button" class="btn btn-success d-flex align-items-center" style="height: 47px;">request</a>
+            </div>
+        </div>
+        {% endfor %}
+</div>
+
+<style>
+    .heading {
+        margin-top: 5px;
+        margin-left: 200px;
+        font: 30px black;
+        font-weight: 600;
+        font-family: sans-serif;
+    }
+    .outer {
+        margin-top: 5px;
+        height: 580px;
+        border: 10px solid black;
+        width: 1350px;
+        overflow: auto;
+    }
+
+    .inner {
+        padding: 10px;
+        width: 1200px;
+        border: 8px black ;
+        border-style: ridge;
+        margin: 20px;
+    }
+    .inner .col-10 {
+        padding: 5px;
+        font-size: 25px;
+        font-family: sans-serif;
+        font-weight: 600;
+    }
+    .inner a {
+        font-size: 20px;
+    }
+    .searchbar2 {
+      margin-top: 10px;
+      margin-bottom: 0px;
+      max-width: 500px;
+      height: 50px;
+    }
+
+    .searchbar2 a {
+        color: white;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .searchbar2 button {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .searchbar2 input {
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 800;
+        color: rgb(0, 0, 0);
+    }
+</style>
+{% endblock %}
+

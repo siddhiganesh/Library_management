@@ -1,0 +1,96 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}
+Admin's stats page
+{% endblock %}
+
+
+{% block nav_url %}
+"/admin_dashboard">Admin
+{% endblock %}
+
+{% block first %}
+"/admin_dashboard">Sections
+{% endblock %}
+
+{% block second %}
+"/admin_requests">Requests
+{% endblock %}
+
+{% block third %}
+"/admin_stats">Stats
+{% endblock %}
+
+{% block option3 %}
+checked
+{% endblock %}
+
+{% block content %}
+
+
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<div class="container d-flex charts">
+    <div id="piechart" style="width: 900px; height: 500px;"></div>
+    <div id="barchart_values" style="width: 900px; height: 300px;"></div>
+</div>
+
+<script type="text/javascript">
+    google.charts.load("current", { packages: ["corechart"] });
+    google.charts.setOnLoadCallback(drawChart);
+    function drawChart() {
+        const x = {{ books_list | tojson }};
+    var data = google.visualization.arrayToDataTable(x);
+
+    var view = new google.visualization.DataView(data);
+    view.setColumns([0, 1,
+        {
+            calc: "stringify",
+            sourceColumn: 1,
+            type: "string",
+            role: "annotation"
+        }]);
+
+    var options = {
+        title: "Number of times a book has been issued",
+        width: 600,
+        height: 400,
+        bar: { groupWidth: "95%" },
+        legend: { position: "none" },
+    };
+    var chart = new google.visualization.BarChart(document.getElementById("barchart_values"));
+    chart.draw(view, options);
+    }
+    function getValueAt(column, dataTable, row) {
+        return dataTable.getFormattedValue(row, column);
+    }
+</script>
+
+<script type="text/javascript">
+    google.charts.load('current', { 'packages': ['corechart'] });
+    google.charts.setOnLoadCallback(drawChart);
+
+    function drawChart() {
+        const x = {{ section_list | tojson }};
+    var data = google.visualization.arrayToDataTable(x);
+
+
+    var options = {
+        title: 'Section distribution'
+    };
+
+    var chart = new google.visualization.PieChart(document.getElementById('piechart'));
+
+    chart.draw(data, options);
+    }
+</script>
+
+<style>
+   .charts {
+    margin-top: 100px;
+   }
+</style>
+
+
+{% endblock %}

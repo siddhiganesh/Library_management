@@ -1,0 +1,15 @@
+{% extends 'base_user_admin.html' %}
+{% block title %}
+admin login page
+{% endblock %}
+
+{% block loginheader %}
+Admin
+{% endblock %}
+
+{% block switch_link %}
+<div class="admin-page">
+    <p>Click here for<a href="{{ url_for('user_login_page') }}"> User Login</a></p>
+</div>
+{% endblock %}
+

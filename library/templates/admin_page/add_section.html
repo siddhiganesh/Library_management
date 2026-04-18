@@ -1,0 +1,139 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}
+Admin's dashboard page
+{% endblock %}
+
+
+{% block nav_url %}
+"/admin_dashboard">Admin
+{% endblock %}
+
+{% block option1 %}
+checked
+{% endblock %}
+
+
+{% block first %}
+"/admin_dashboard">Sections
+{% endblock %}
+
+{% block second %}
+"/admin_requests">Requests
+{% endblock %}
+
+{% block third %}
+"/admin_stats">Stats
+{% endblock %}
+
+
+
+
+{% block content %}
+
+<span class="heading">Add new section</span>
+
+<div class="container container1">
+    <form action="#" method="post" enctype="multipart/form-data">
+        <div class="row g-3 align-items-center">
+            <div class="col-auto">
+                <label for="title" class="col-form-label">Section Title:</label>
+            </div>
+            <div class="col">
+                <input type="text" id="name" class="form-control" name="name" aria-describedby="passwordHelpInline" required />
+            </div>
+        </div>
+        <div class="row g-3 align-items-center">
+            <div class="col-auto">
+                <label for="date_created" class="col-form-label">Date created:</label>
+            </div>
+            <div class="col">
+                <input type="date" id="date_created" class="form-control" name="date" aria-describedby="passwordHelpInline"
+                    required />
+            </div>
+        </div>
+        <div class="row g-3 align-items-center">
+            <div class="col-auto">
+                <label for="formFile" class="form-label ">Image:</label>
+            </div>
+            <div class="col-auto ps-5">
+                <input class="form-control" type="file" name="image" id="formFile">
+            </div>
+            <div class="col-auto">
+                <span id="formFile" class="form-text">
+                    < optional>
+                </span>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="exampleFormControlTextarea1" class="form-label">Description :</label>
+            <textarea class="form-control" id="exampleFormControlTextarea1" name="description" rows="3"></textarea>
+        </div>
+
+        <div class="row align-items-center mt-5">
+            <div class="col-6 d-flex justify-content-center">
+                <button  type="reset" class="btn btn-danger text-center" >Cancel</button>
+            </div>
+            <div class="col-6 d-flex justify-content-center">
+                <button type="submit" class="btn btn-success text-center" value="add">Add</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="container container2 d-flex flex-column justify-content-end align-items-center">
+    <a href="{{ url_for('admin_dashboard') }}">
+        <ion-icon name="arrow-undo-sharp" class="back"></ion-icon>
+    </a>
+</div>
+
+<style>
+    form {
+        margin: 20px;
+        margin-top: 40px;
+        font-size: 24px;
+    }
+
+    form .row {
+        margin-bottom: 10px
+    }
+
+    form .row a {
+        width: 150px;
+        height: 50px;
+
+        font-size: 24px;
+        font-family: sans-serif;
+    }
+
+    .container1 {
+        margin-top: 40px;
+        max-width: 70vw;
+        height: 500px;
+        border: 10px solid black;
+        border-radius: 40px;
+        overflow: scroll;
+    }
+
+    .heading {
+        font-size: 45px;
+        font-family: 'Times New Roman', Times, serif;
+        margin-left: 85px;
+
+    }
+    .container2 {
+        width: 100vw;
+        height: 100px;
+    }
+
+    .back {
+        width: 90px;
+        height: 90px;
+    }
+</style>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+
+{% endblock %}
